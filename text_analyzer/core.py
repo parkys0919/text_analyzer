@@ -1,10 +1,13 @@
+import re
+
+
 class TextAnalyzer:
     """텍스트를 분석하는 기본 클래스.
 
     :ivar text: 분석할 원본 텍스트
-    :ivar _words: 텍스트를 단어로 나눈 리스트 (내부용)
+    :ivar _words: 정제된 단어 리스트 (내부용)
 
-    >>> analyzer = TextAnalyzer("hello world hello")
+    >>> analyzer = TextAnalyzer("Hello, World! Hello.")
     >>> analyzer.word_count()
     3
     """
@@ -15,14 +18,25 @@ class TextAnalyzer:
         :param text: 분석할 텍스트 문자열
         """
         self.text = text
-        self._words = text.split()
+        self._words = self._clean_text()
+
+    def _clean_text(self):
+        """텍스트를 소문자로 변환하고 특수문자를 제거한다.
+
+        외부에서 직접 호출할 필요 없는 내부 도우미 메서드.
+
+        :return: 정제된 단어 리스트
+        """
+        lowered = self.text.lower()
+        cleaned = re.sub(r'[^a-z0-9\sㄱ-힣]', '', lowered)
+        return cleaned.split()
 
     def word_count(self):
         """텍스트의 전체 단어 수를 반환한다.
 
         :return: 단어 수 (int)
 
-        >>> analyzer = TextAnalyzer("apple banana apple")
+        >>> analyzer = TextAnalyzer("apple, banana! apple.")
         >>> analyzer.word_count()
         3
         """
@@ -33,9 +47,9 @@ class TextAnalyzer:
 
         :return: {단어: 횟수} 형태의 딕셔너리
 
-        >>> analyzer = TextAnalyzer("apple banana apple")
+        >>> analyzer = TextAnalyzer("Apple apple APPLE")
         >>> analyzer.word_frequency()
-        {'apple': 2, 'banana': 1}
+        {'apple': 3}
         """
         frequency = {}
         for word in self._words:
