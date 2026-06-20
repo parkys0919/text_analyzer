@@ -28,6 +28,8 @@ class TextAnalyzer:
         :return: 정제된 단어 리스트
         """
         lowered = self.text.lower()
+        # 참고: Python 공식 문서 - re 모듈 (https://docs.python.org/3/library/re.html)
+        # Claude(AI)의 도움을 받아 작성. 영문/숫자/공백/한글 외 문자를 제거하는 패턴
         cleaned = re.sub(r'[^a-z0-9\sㄱ-힣]', '', lowered)
         return cleaned.split()
 
